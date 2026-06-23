@@ -1,0 +1,337 @@
+menu_title: "&8ᴇɴᴅ-ᴛʀᴀᴅᴇʀ"
+size: 45
+update_interval: 1
+
+items:
+  "filler":
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0-10       # Menutup baris 1 dan dua slot pertama baris 2
+      - 16-44      # Menutup dari setelah senjata sampai akhir menu, kecuali slot close
+    display_name: "&7"
+  "close":
+    material: BARRIER
+    slot: 40
+    display_name: "&cᴄʟᴏsᴇ"
+    left_click_commands:
+      - "[sound] UI_BUTTON_CLICK"
+      - "[close]"
+
+  "keris-kehampaan":
+    material: DIAMOND_SWORD
+    slot: 11
+    priority: 1
+    display_name: "&#A94ED9ᴋᴇʀɪs ᴋᴇʜᴀᴍᴘᴀᴀɴ"
+    lore:
+      - "§8ᴡᴇᴀᴘᴏɴ"
+      - ""
+      - '&7Di dapatkan di &dEnd-Trader&7.'
+      - ''
+      - '&7Damage: &c+9'
+      - '&7Critical Chance: &e18.2%'
+      - '&7Critical Damage: &c+17'
+      - ''
+      - '&6Kemampuan: Teleportasi Dimensi &8> &e&lKLIK KANAN &8<'
+      - '&7Menteleportasikan dimensi sejauh &a9 blok&7,'
+      - '&7memberikan &f✦ Kecepatan (3s) &7dan'
+      - '&7&aMenghilang (5s)&7.'
+      - '&8Cooldown: &a3s'
+      - ""
+      - " &fHarga:"
+      - "  &7▸ &b500rb &b♢ &7(Saldo)"
+      - "  &7▸ &a1x &fDragon Handle"
+      - "  &7▸ &a64x &bDiamond"
+      - ""
+      - "&e ᴋʟɪᴋ ᴜɴᴛᴜᴋ ᴍᴇᴍʙᴇʟɪ ɪᴛᴇᴍ ɪɴɪ!"
+      - ""
+    left_click_commands:
+      - "[console] points take %player_name% 500000"
+      - "[console] ei give %player_name% keris_kehampaan 1"
+      - "[console] clear %player_name% DIAMOND 64"
+      - "[console] ei take %player_name% DRAGON_HANDLE 1"
+      - "[message] &dEnder Trader &8/ &a&l✔ &fPembelian berhasil! Kamu mendapatkan &#A94ED9&nᴋᴇʀɪs ᴋᴇʜᴀᴍᴘᴀᴀɴ&r&7!"
+      - "[sound] ENTITY_PLAYER_LEVELUP"
+      - "[refresh]"
+    left_click_requirement:
+      requirements:
+        check_uang:
+          type: ">="
+          input: "%playerpoints_points%"
+          output: "500000"
+          deny_commands:
+            - "[message] &cSaldo kamu tidak cukup! Dibutuhkan &a&n500.000rb&r &b♢&r &fSaldo&c."
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_diamond:
+          type: "has item"
+          material: "DIAMOND"
+          amount: 64
+          deny_commands:
+            - "[message] &cKamu membutuhkan &b&n64 Diamond&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_dragon_handle:
+          type: ">="
+          input: "%executableitems_checkamount_id:DRAGON_HANDLE%"
+          output: "1"
+          deny_commands:
+            - "[message] &cKamu membutuhkan &n1 Dragon Handle&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+
+  "tornado-blade":
+    material: DIAMOND_SWORD
+    slot: 12
+    priority: 1
+    display_name: "&5ᴛᴏʀɴᴀᴅᴏ ʙʟᴀᴅᴇ"
+    lore:
+      - "§8ᴡᴇᴀᴘᴏɴ"
+      - ""
+      - '§7Di dapatkan di §dEnd-Trader§7.'
+      - ''
+      - '§7Damage: §c+7'
+      - '§7Critical Chance: §e10%'
+      - '§7Critical Damage: §c+11'
+      - ''
+      - '§3Kemampuan: Pusaran Angin §8> §e§lKLIK KANAN §8<'
+      - '§7Melepaskan §btornado§7 yang berputar di sekitar'
+      - '§7pemain, §csetiap musuh §7dalam radius §a5 blok'
+      - '§7sebesar §c8 damage§7 selama §e2 detik§7.'
+      - '§8Cooldown: §a3s'
+      - ""
+      - " &fHarga:"
+      - "  &7▸ &b1jt &b♢ &7(Saldo)"
+      - "  &7▸ &a32x &#A94ED9Ender Fragment"
+      - "  &7▸ &a128x &bDiamond"
+      - ""
+      - "&e ᴋʟɪᴋ ᴜɴᴛᴜᴋ ᴍᴇᴍʙᴇʟɪ ɪᴛᴇᴍ ɪɴɪ!"
+      - ""
+    left_click_commands:
+      - "[console] points take %player_name% 1000000"
+      - "[console] ei give %player_name% tornado_blade 1"
+      - "[console] clear %player_name% DIAMOND 128"
+      - "[console] ei take %player_name% ENDER_FRAGMENT 32"
+      - "[message] &dEnder Trader &8/ &a&l✔ &fPembelian berhasil! Kamu mendapatkan &5&nᴛᴏʀɴᴀᴅᴏ ʙʟᴀᴅᴇ&r&7!"
+      - "[sound] ENTITY_PLAYER_LEVELUP"
+      - "[refresh]"
+    left_click_requirement:
+      requirements:
+        check_uang:
+          type: ">="
+          input: "%playerpoints_points%"
+          output: "1000000"
+          deny_commands:
+            - "[message] &cSaldo kamu tidak cukup! Dibutuhkan &a&n1.000.000jt&r &b♢&r &fSaldo&c."
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_diamond:
+          type: "has item"
+          material: "DIAMOND"
+          amount: 128
+          deny_commands:
+            - "[message] &cKamu membutuhkan &b&n128 Diamond&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_dragon_handle:
+          type: ">="
+          input: "%executableitems_checkamount_id:ENDER_FRAGMENT%"
+          output: "32"
+          deny_commands:
+            - "[message] &cKamu membutuhkan &a32x &#A94ED9&nEnder Fragment&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+
+  "pedang-altar-void":
+    material: DIAMOND_SWORD
+    slot: 13
+    priority: 1
+    display_name: "&5ᴘᴇᴅᴀɴɢ ᴀʟᴛᴀʀ ᴠᴏɪᴅ"
+    lore:
+      - "§8ᴡᴇᴀᴘᴏɴ"
+      - ""
+      - '§7Di dapatkan di §dEnd-Trader§7.'
+      - ''
+      - '§7Damage: §c+13'
+      - '§7Critical Chance: §e20%'
+      - '§7Critical Damage: §c+10'
+      - ''
+      - '§3Kemampuan: Kiamat Bintang Void §8> §e§lKLIK KANAN §8<'
+      - '§7Memanggil pecahan meteor raksasa jatuh di posisimu,'
+      - '§7menciptakan §cLedakan Void MASSAL (30 Blok) §7& §eDaya Hancur Ekstrem§7.'
+      - '§8Cooldown: §a6s'
+      - ""
+      - " &fHarga:"
+      - "  &7▸ &b1.5jt &b♢ &7(Saldo)"
+      - "  &7▸ &a1x &fDragon Handle"
+      - "  &7▸ &a32x &#A94ED9Ender Fragment"
+      - "  &7▸ &a192x &bDiamond"
+      - ""
+      - "&e ᴋʟɪᴋ ᴜɴᴛᴜᴋ ᴍᴇᴍʙᴇʟɪ ɪᴛᴇᴍ ɪɴɪ!"
+      - ""
+    left_click_commands:
+      - "[console] points take %player_name% 1500000"
+      - "[console] ei give %player_name% pedang_altar_void 1"
+      - "[console] clear %player_name% DIAMOND 192"
+      - "[console] ei take %player_name% DRAGON_HANDLE 1"
+      - "[console] ei take %player_name% ENDER_FRAGMENT 32"
+      - "[message] &dEnder Trader &8/ &a&l✔ &fPembelian berhasil! Kamu mendapatkan &5&nᴘᴇᴅᴀɴɢ ᴀʟᴛᴀʀ ᴠᴏɪᴅ&r&7!"
+      - "[sound] ENTITY_PLAYER_LEVELUP"
+      - "[refresh]"
+    left_click_requirement:
+      requirements:
+        check_uang:
+          type: ">="
+          input: "%playerpoints_points%"
+          output: "1500000"
+          deny_commands:
+            - "[message] &cSaldo kamu tidak cukup! Dibutuhkan &a&n1.500.000jt&r &b♢&r &fSaldo&c."
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_diamond:
+          type: "has item"
+          material: "DIAMOND"
+          amount: 192
+          deny_commands:
+            - "[message] &cKamu membutuhkan &b&n192 Diamond&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_dragon_handle:
+          type: ">="
+          input: "%executableitems_checkamount_id:DRAGON_HANDLE%"
+          output: "1"
+          deny_commands:
+            - "[message] &cKamu membutuhkan &n1 Dragon Handle&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_ender_fragment:
+          type: ">="
+          input: "%executableitems_checkamount_id:ENDER_FRAGMENT%"
+          output: "32"
+          deny_commands:
+            - "[message] &cKamu membutuhkan &a32x &#A94ED9&nEnder Fragment&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+
+  "end-slasher":
+    material: DIAMOND_SWORD
+    slot: 14
+    priority: 1
+    display_name: "&dᴇɴᴅ sʟᴀsʜᴇʀ"
+    lore:
+      - "§8ᴡᴇᴀᴘᴏɴ"
+      - ""
+      - '§7Di dapatkan di §dEnd-Trader§7.'
+      - ''
+      - '§7Damage: §c+15'
+      - '§7Critical Chance: §e20%'
+      - '§7Critical Damage: §c+12'
+      - ''
+      - '§3Kemampuan: Void Execution §8> §e§lKLIK KANAN §8<'
+      - '§7Mengeksekusi hingga 5 monster terdekat'
+      - '§7dalam radius 20 blok secara instan hingga mati.'
+      - '§8Cooldown: §a6s'
+      - ""
+      - " &fHarga:"
+      - "  &7▸ &b2.5jt &b♢ &7(Saldo)"
+      - "  &7▸ &a2x &fDragon Handle"
+      - "  &7▸ &a64x &#A94ED9Ender Fragment"
+      - "  &7▸ &a256x &bDiamond"
+      - ""
+      - "&e ᴋʟɪᴋ ᴜɴᴛᴜᴋ ᴍᴇᴍʙᴇʟɪ ɪᴛᴇᴍ ɪɴɪ!"
+      - ""
+    left_click_commands:
+      - "[console] points take %player_name% 2500000"
+      - "[console] ei give %player_name% end_slasher 1"
+      - "[console] clear %player_name% DIAMOND 256"
+      - "[console] ei take %player_name% DRAGON_HANDLE 2"
+      - "[console] ei take %player_name% ENDER_FRAGMENT 64"
+      - "[message] &dEnder Trader &8/ &a&l✔ &fPembelian berhasil! Kamu mendapatkan &d&nᴇɴᴅ sʟᴀsʜᴇʀ&r&7!"
+      - "[sound] ENTITY_PLAYER_LEVELUP"
+      - "[refresh]"
+    left_click_requirement:
+      requirements:
+        check_uang:
+          type: ">="
+          input: "%playerpoints_points%"
+          output: "2500000"
+          deny_commands:
+            - "[message] &cSaldo kamu tidak cukup! Dibutuhkan &a&n2.500.000jt&r &b♢&r &fSaldo&c."
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_diamond:
+          type: "has item"
+          material: "DIAMOND"
+          amount: 256
+          deny_commands:
+            - "[message] &cKamu membutuhkan &b&n256 Diamond&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_dragon_handle:
+          type: ">="
+          input: "%executableitems_checkamount_id:DRAGON_HANDLE%"
+          output: "2"
+          deny_commands:
+            - "[message] &cKamu membutuhkan &n2 Dragon Handle&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_ender_fragment:
+          type: ">="
+          input: "%executableitems_checkamount_id:ENDER_FRAGMENT%"
+          output: "64"
+          deny_commands:
+            - "[message] &cKamu membutuhkan &a64x &#A94ED9&nEnder Fragment&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+
+  "void-reaper":
+    material: DIAMOND_SWORD
+    slot: 15
+    priority: 1
+    display_name: "&5ᴠᴏɪᴅ ʀᴇᴀᴘᴇʀ"
+    lore:
+      - "§8ᴡᴇᴀᴘᴏɴ"
+      - ""
+      - '§7Di dapatkan di §dEnd-Trader§7.'
+      - ''
+      - '§7Damage: §c+18'
+      - '§7Critical Chance: §e20%'
+      - '§7Critical Damage: §c+15'
+      - ''
+      - '§3Kemampuan: Void Shackle §8> §e§lKLIK KANAN §8<'
+      - '§7Mengunci pergerakan musuh di sekitar (12 Blok),'
+      - '§7§bmelumpuhkan mereka §7& memberikan kutukan pembusukan.'
+      - '§8Cooldown: §a15s'
+      - ""
+      - " &fHarga:"
+      - "  &7▸ &b4jt &b♢ &7(Saldo)"
+      - "  &7▸ &a3x &fDragon Handle"
+      - "  &7▸ &a128x &#A94ED9Ender Fragment"
+      - "  &7▸ &a320x &bDiamond"
+      - ""
+      - "&e ᴋʟɪᴋ ᴜɴᴛᴜᴋ ᴍᴇᴍʙᴇʟɪ ɪᴛᴇᴍ ɪɴɪ!"
+      - ""
+    left_click_commands:
+      - "[console] points take %player_name% 4000000"
+      - "[console] ei give %player_name% void_reaper 1"
+      - "[console] clear %player_name% DIAMOND 320"
+      - "[console] ei take %player_name% DRAGON_HANDLE 3"
+      - "[console] ei take %player_name% ENDER_FRAGMENT 128"
+      - "[message] &dEnder Trader &8/ &a&l✔ &fPembelian berhasil! Kamu mendapatkan &5&nᴠᴏɪᴅ ʀᴇᴀᴘᴇʀ&r&7!"
+      - "[sound] ENTITY_PLAYER_LEVELUP"
+      - "[refresh]"
+    left_click_requirement:
+      requirements:
+        check_uang:
+          type: ">="
+          input: "%playerpoints_points%"
+          output: "4000000"
+          deny_commands:
+            - "[message] &cSaldo kamu tidak cukup! Dibutuhkan &a&n4.000.000jt&r &b♢&r &fSaldo&c."
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_diamond:
+          type: "has item"
+          material: "DIAMOND"
+          amount: 320
+          deny_commands:
+            - "[message] &cKamu membutuhkan &b&n320 Diamond&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_dragon_handle:
+          type: ">="
+          input: "%executableitems_checkamount_id:DRAGON_HANDLE%"
+          output: "3"
+          deny_commands:
+            - "[message] &cKamu membutuhkan &n3 Dragon Handle&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_ender_fragment:
+          type: ">="
+          input: "%executableitems_checkamount_id:ENDER_FRAGMENT%"
+          output: "128"
+          deny_commands:
+            - "[message] &cKamu membutuhkan &a128x &#A94ED9&nEnder Fragment&r&c!"
+            - "[sound] BLOCK_ANVIL_PLACE"

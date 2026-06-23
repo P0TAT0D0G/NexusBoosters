@@ -1,0 +1,479 @@
+menu_title: '&8ɴᴇxᴜsʙᴏᴏsᴛᴇʀs sʜᴏᴘ'
+open_command: boostershop
+size: 54
+update_interval: 1
+
+open_requirement:
+  requirements:
+    permission:
+      type: has permission
+      permission: nexusboosters.shop
+      deny_commands:
+        - '[message] &c✗ &fKamu tidak dapat membuka menu ini.'
+
+items:
+  'filler':
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0-8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 45-53
+    display_name: '&7'
+
+  'info':
+    material: BOOK
+    slot: 4
+    display_name: '&e✦ &6ɪɴғᴏʀᴍᴀsɪ &e✦'
+    lore:
+      - '&7'
+      - ' &7Beli token booster untuk'
+      - ' &7meningkatkan pendapatan di server.'
+      - ' &7Token akan tersimpan di akunmu.'
+      - '&7'
+
+  'playerpoints-balance':
+    material: SUNFLOWER
+    slot: 53
+    display_name: '&e✦ &6sᴀʟᴅᴏ ᴋᴀᴍᴜ &e✦'
+    lore:
+      - '&7'
+      - ' &fSaldo: &e%playerpoints_points%'
+      - '&7'
+      - ' &7Gunakan Saldo untuk membeli'
+      - ' &7booster di menu ini.'
+      - '&7'
+    enchanted: true
+
+  'close':
+    material: BARRIER
+    slot: 49
+    display_name: '&c✖ ᴛᴜᴛᴜᴘ ✖'
+    lore:
+      - '&7'
+      - ' &fKlik untuk menutup menu.'
+      - '&7'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[close]'
+
+  # ================================================================
+  # XP BOOSTER
+  # Price: 10000 Saldo
+  # Booster ID: xp
+  # Amount: 1
+  # Multiplier: 2.0 (Default)
+  # Type: GLOBAL (Default)
+  # Duration: 1h (Default)
+  # ================================================================
+  'xp-booster-buy':
+    material: EXPERIENCE_BOTTLE
+    slot: 20
+    priority: 1
+    display_name: '&b⚡ xᴘ ʙᴏᴏsᴛᴇʀ ⚡'
+    lore:
+      - '&8ʙᴏᴏsᴛᴇʀ ᴛᴏᴋᴇɴ'
+      - ''
+      - ' &7Meningkatkan jumlah XP'
+      - ' &7yang kamu dapatkan.'
+      - ''
+      - ' &fInformasi:'
+      - '  &8• &7Multiplier: &b2.0x'
+      - '  &8• &7Durasi: &e1 Jam'
+      - '  &8• &7Type: &aGlobal'
+      - '  &8• &7Jumlah: &f1 Token'
+      - ''
+      - ' &fHarga:'
+      - '  &e✦ &a10.000 Saldo &e✦'
+      - ''
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+      - ' &eᴋʟɪᴋ ᴜɴᴛᴜᴋ ᴍᴇᴍʙᴇʟɪ!'
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+    view_requirement:
+      requirements:
+        check_points:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '10000'
+    left_click_requirement:
+      requirements:
+        check_points:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '10000'
+          deny_commands:
+            - '[message] &c✗ &fSaldo kamu tidak cukup!'
+            - '[message] &7Dibutuhkan: &e10.000 Saldo'
+            - '[sound] BLOCK_ANVIL_PLACE'
+    left_click_commands:
+      - '[close]'
+      - '[console] points take %player_name% 10000'
+      - '[console] nb give %player_name% xp 1'
+      - '[message] &a✔ &fBerhasil membeli &bXP Booster&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+
+  'xp-booster-deny':
+    material: BARRIER
+    slot: 20
+    priority: 2
+    display_name: '&c⚡ xᴘ ʙᴏᴏsᴛᴇʀ ⚡'
+    lore:
+      - '&8ʙᴏᴏsᴛᴇʀ ᴛᴏᴋᴇɴ'
+      - ''
+      - ' &7Meningkatkan jumlah XP'
+      - ' &7yang kamu dapatkan.'
+      - ''
+      - ' &fInformasi:'
+      - '  &8• &7Multiplier: &b2.0x'
+      - '  &8• &7Durasi: &e1 Jam'
+      - '  &8• &7Type: &aGlobal'
+      - '  &8• &7Jumlah: &f1 Token'
+      - ''
+      - ' &fHarga:'
+      - '  &c✦ &c10.000 Saldo &c✦'
+      - ''
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+      - ' &csᴀʟᴅᴏ ᴛɪᴅᴀᴋ ᴄᴜᴋᴜᴘ!'
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+    left_click_commands:
+      - '[message] &c✗ &fSaldo kamu tidak cukup!'
+      - '[message] &7Dibutuhkan: &e10.000 Saldo'
+      - '[sound] BLOCK_ANVIL_PLACE'
+
+  # ================================================================
+  # SHOP SELL BOOSTER
+  # Price: 15000 Saldo
+  # Booster ID: shop_sell
+  # Amount: 1
+  # Multiplier: 1.5 (Default)
+  # Type: GLOBAL (Default)
+  # Duration: 1h (Default)
+  # ================================================================
+  'shop-sell-booster-buy':
+    material: GOLD_INGOT
+    slot: 21
+    priority: 1
+    display_name: '&6⚡ sʜᴏᴘ sᴇʟʟ ʙᴏᴏsᴛᴇʀ ⚡'
+    lore:
+      - '&8ʙᴏᴏsᴛᴇʀ ᴛᴏᴋᴇɴ'
+      - ''
+      - ' &7Meningkatkan harga jual'
+      - ' &7item ke shop server.'
+      - ''
+      - ' &fInformasi:'
+      - '  &8• &7Multiplier: &61.5x'
+      - '  &8• &7Durasi: &e1 Jam'
+      - '  &8• &7Type: &aGlobal'
+      - '  &8• &7Jumlah: &f1 Token'
+      - ''
+      - ' &fHarga:'
+      - '  &e✦ &a15.000 Saldo &e✦'
+      - ''
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+      - ' &eᴋʟɪᴋ ᴜɴᴛᴜᴋ ᴍᴇᴍʙᴇʟɪ!'
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+    view_requirement:
+      requirements:
+        check_points:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '15000'
+    left_click_requirement:
+      requirements:
+        check_points:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '15000'
+          deny_commands:
+            - '[message] &c✗ &fSaldo kamu tidak cukup!'
+            - '[message] &7Dibutuhkan: &e15.000 Saldo'
+            - '[sound] BLOCK_ANVIL_PLACE'
+    left_click_commands:
+      - '[close]'
+      - '[console] points take %player_name% 15000'
+      - '[console] nb give %player_name% shop_sell 1'
+      - '[message] &a✔ &fBerhasil membeli &6Shop Sell Booster&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+
+  'shop-sell-booster-deny':
+    material: BARRIER
+    slot: 21
+    priority: 2
+    display_name: '&c⚡ sʜᴏᴘ sᴇʟʟ ʙᴏᴏsᴛᴇʀ ⚡'
+    lore:
+      - '&8ʙᴏᴏsᴛᴇʀ ᴛᴏᴋᴇɴ'
+      - ''
+      - ' &7Meningkatkan harga jual'
+      - ' &7item ke shop server.'
+      - ''
+      - ' &fInformasi:'
+      - '  &8• &7Multiplier: &61.5x'
+      - '  &8• &7Durasi: &e1 Jam'
+      - '  &8• &7Type: &aGlobal'
+      - '  &8• &7Jumlah: &f1 Token'
+      - ''
+      - ' &fHarga:'
+      - '  &c✦ &c15.000 Saldo &c✦'
+      - ''
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+      - ' &csᴀʟᴅᴏ ᴛɪᴅᴀᴋ ᴄᴜᴋᴜᴘ!'
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+    left_click_commands:
+      - '[message] &c✗ &fSaldo kamu tidak cukup!'
+      - '[message] &7Dibutuhkan: &e15.000 Saldo'
+      - '[sound] BLOCK_ANVIL_PLACE'
+
+  # ================================================================
+  # BLOCK DROPS BOOSTER
+  # Price: 15000 Saldo
+  # Booster ID: block_drops
+  # Amount: 1
+  # Multiplier: 1.5 (Default)
+  # Type: GLOBAL (Default)
+  # Duration: 1h (Default)
+  # ================================================================
+  'block-drops-booster-buy':
+    material: DIAMOND_PICKAXE
+    slot: 22
+    priority: 1
+    display_name: '&a⚡ ʙʟᴏᴄᴋ ᴅʀᴏᴘs ʙᴏᴏsᴛᴇʀ ⚡'
+    lore:
+      - '&8ʙᴏᴏsᴛᴇʀ ᴛᴏᴋᴇɴ'
+      - ''
+      - ' &7Meningkatkan drop dari'
+      - ' &7block yang dihancurkan.'
+      - ''
+      - ' &fInformasi:'
+      - '  &8• &7Multiplier: &a1.5x'
+      - '  &8• &7Durasi: &e1 Jam'
+      - '  &8• &7Type: &aGlobal'
+      - '  &8• &7Jumlah: &f1 Token'
+      - ''
+      - ' &fHarga:'
+      - '  &e✦ &a15.000 Saldo &e✦'
+      - ''
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+      - ' &eᴋʟɪᴋ ᴜɴᴛᴜᴋ ᴍᴇᴍʙᴇʟɪ!'
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+    view_requirement:
+      requirements:
+        check_points:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '15000'
+    left_click_requirement:
+      requirements:
+        check_points:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '15000'
+          deny_commands:
+            - '[message] &c✗ &fSaldo kamu tidak cukup!'
+            - '[message] &7Dibutuhkan: &e15.000 Saldo'
+            - '[sound] BLOCK_ANVIL_PLACE'
+    left_click_commands:
+      - '[close]'
+      - '[console] points take %player_name% 15000'
+      - '[console] nb give %player_name% block_drops 1'
+      - '[message] &a✔ &fBerhasil membeli &aBlock Drops Booster&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+
+  'block-drops-booster-deny':
+    material: BARRIER
+    slot: 22
+    priority: 2
+    display_name: '&c⚡ ʙʟᴏᴄᴋ ᴅʀᴏᴘs ʙᴏᴏsᴛᴇʀ ⚡'
+    lore:
+      - '&8ʙᴏᴏsᴛᴇʀ ᴛᴏᴋᴇɴ'
+      - ''
+      - ' &7Meningkatkan drop dari'
+      - ' &7block yang dihancurkan.'
+      - ''
+      - ' &fInformasi:'
+      - '  &8• &7Multiplier: &a1.5x'
+      - '  &8• &7Durasi: &e1 Jam'
+      - '  &8• &7Type: &aGlobal'
+      - '  &8• &7Jumlah: &f1 Token'
+      - ''
+      - ' &fHarga:'
+      - '  &c✦ &c15.000 Saldo &c✦'
+      - ''
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+      - ' &csᴀʟᴅᴏ ᴛɪᴅᴀᴋ ᴄᴜᴋᴜᴘ!'
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+    left_click_commands:
+      - '[message] &c✗ &fSaldo kamu tidak cukup!'
+      - '[message] &7Dibutuhkan: &e15.000 Saldo'
+      - '[sound] BLOCK_ANVIL_PLACE'
+
+  # ================================================================
+  # MOB DROPS BOOSTER
+  # Price: 15000 Saldo
+  # Booster ID: mob_drops
+  # Amount: 1
+  # Multiplier: 1.5 (Default)
+  # Type: GLOBAL (Default)
+  # Duration: 1h (Default)
+  # ================================================================
+  'mob-drops-booster-buy':
+    material: DIAMOND_SWORD
+    slot: 23
+    priority: 1
+    display_name: '&c⚡ ᴍᴏʙ ᴅʀᴏᴘs ʙᴏᴏsᴛᴇʀ ⚡'
+    lore:
+      - '&8ʙᴏᴏsᴛᴇʀ ᴛᴏᴋᴇɴ'
+      - ''
+      - ' &7Meningkatkan item drop'
+      - ' &7dari mob yang dibunuh.'
+      - ''
+      - ' &fInformasi:'
+      - '  &8• &7Multiplier: &c1.5x'
+      - '  &8• &7Durasi: &e1 Jam'
+      - '  &8• &7Type: &aGlobal'
+      - '  &8• &7Jumlah: &f1 Token'
+      - ''
+      - ' &fHarga:'
+      - '  &e✦ &a15.000 Saldo &e✦'
+      - ''
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+      - ' &eᴋʟɪᴋ ᴜɴᴛᴜᴋ ᴍᴇᴍʙᴇʟɪ!'
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+    view_requirement:
+      requirements:
+        check_points:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '15000'
+    left_click_requirement:
+      requirements:
+        check_points:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '15000'
+          deny_commands:
+            - '[message] &c✗ &fSaldo kamu tidak cukup!'
+            - '[message] &7Dibutuhkan: &e15.000 Saldo'
+            - '[sound] BLOCK_ANVIL_PLACE'
+    left_click_commands:
+      - '[close]'
+      - '[console] points take %player_name% 15000'
+      - '[console] nb give %player_name% mob_drops 1'
+      - '[message] &a✔ &fBerhasil membeli &cMob Drops Booster&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+
+  'mob-drops-booster-deny':
+    material: BARRIER
+    slot: 23
+    priority: 2
+    display_name: '&c⚡ ᴍᴏʙ ᴅʀᴏᴘs ʙᴏᴏsᴛᴇʀ ⚡'
+    lore:
+      - '&8ʙᴏᴏsᴛᴇʀ ᴛᴏᴋᴇɴ'
+      - ''
+      - ' &7Meningkatkan item drop'
+      - ' &7dari mob yang dibunuh.'
+      - ''
+      - ' &fInformasi:'
+      - '  &8• &7Multiplier: &c1.5x'
+      - '  &8• &7Durasi: &e1 Jam'
+      - '  &8• &7Type: &aGlobal'
+      - '  &8• &7Jumlah: &f1 Token'
+      - ''
+      - ' &fHarga:'
+      - '  &c✦ &c15.000 Saldo &c✦'
+      - ''
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+      - ' &csᴀʟᴅᴏ ᴛɪᴅᴀᴋ ᴄᴜᴋᴜᴘ!'
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+    left_click_commands:
+      - '[message] &c✗ &fSaldo kamu tidak cukup!'
+      - '[message] &7Dibutuhkan: &e15.000 Saldo'
+      - '[sound] BLOCK_ANVIL_PLACE'
+
+  # ================================================================
+  # POINTS REWARD BOOSTER
+  # Price: 20000 Saldo
+  # Booster ID: points_reward
+  # Amount: 1
+  # Multiplier: 1.5 (Default)
+  # Type: GLOBAL (Default)
+  # Duration: 1h (Default)
+  # ================================================================
+  'points-reward-booster-buy':
+    material: AMETHYST_SHARD
+    slot: 24
+    priority: 1
+    display_name: '&d⚡ ᴘᴏɪɴᴛs ʀᴇᴡᴀʀᴅ ʙᴏᴏsᴛᴇʀ ⚡'
+    lore:
+      - '&8ʙᴏᴏsᴛᴇʀ ᴛᴏᴋᴇɴ'
+      - ''
+      - ' &7Meningkatkan perolehan'
+      - ' &7PlayerPoints dari reward.'
+      - ''
+      - ' &fInformasi:'
+      - '  &8• &7Multiplier: &d1.5x'
+      - '  &8• &7Durasi: &e1 Jam'
+      - '  &8• &7Type: &aGlobal'
+      - '  &8• &7Jumlah: &f1 Token'
+      - ''
+      - ' &fHarga:'
+      - '  &e✦ &a20.000 Saldo &e✦'
+      - ''
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+      - ' &eᴋʟɪᴋ ᴜɴᴛᴜᴋ ᴍᴇᴍʙᴇʟɪ!'
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+    view_requirement:
+      requirements:
+        check_points:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '20000'
+    left_click_requirement:
+      requirements:
+        check_points:
+          type: '>='
+          input: '%playerpoints_points%'
+          output: '20000'
+          deny_commands:
+            - '[message] &c✗ &fSaldo kamu tidak cukup!'
+            - '[message] &7Dibutuhkan: &e20.000 Saldo'
+            - '[sound] BLOCK_ANVIL_PLACE'
+    left_click_commands:
+      - '[close]'
+      - '[console] points take %player_name% 20000'
+      - '[console] nb give %player_name% points_reward 1'
+      - '[message] &a✔ &fBerhasil membeli &dPoints Reward Booster&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+
+  'points-reward-booster-deny':
+    material: BARRIER
+    slot: 24
+    priority: 2
+    display_name: '&c⚡ ᴘᴏɪɴᴛs ʀᴇᴡᴀʀᴅ ʙᴏᴏsᴛᴇʀ ⚡'
+    lore:
+      - '&8ʙᴏᴏsᴛᴇʀ ᴛᴏᴋᴇɴ'
+      - ''
+      - ' &7Meningkatkan perolehan'
+      - ' &7PlayerPoints dari reward.'
+      - ''
+      - ' &fInformasi:'
+      - '  &8• &7Multiplier: &d1.5x'
+      - '  &8• &7Durasi: &e1 Jam'
+      - '  &8• &7Type: &aGlobal'
+      - '  &8• &7Jumlah: &f1 Token'
+      - ''
+      - ' &fHarga:'
+      - '  &c✦ &c20.000 Saldo &c✦'
+      - ''
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+      - ' &csᴀʟᴅᴏ ᴛɪᴅᴀᴋ ᴄᴜᴋᴜᴘ!'
+      - '&8❖━━━━━━━━━━━━━━━━━━❖'
+    left_click_commands:
+      - '[message] &c✗ &fSaldo kamu tidak cukup!'
+      - '[message] &7Dibutuhkan: &e20.000 Saldo'
+      - '[sound] BLOCK_ANVIL_PLACE'

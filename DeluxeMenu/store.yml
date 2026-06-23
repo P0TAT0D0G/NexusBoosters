@@ -1,0 +1,923 @@
+menu_title: '&8ɴᴇxᴜsᴏɴᴇ sᴛᴏʀᴇ'
+size: 54
+update_interval: 1
+
+items:
+  'filler':
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0-8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 45-53
+    display_name: "&7"
+
+  'nexusbits':
+    material: GOLD_NUGGET
+    slot: 53
+    display_name: "&e✦ &6Your NexusBits &e✦"
+    lore:
+      - "&7"
+      - " &fBalance: &e%nexogems_formatted% &6NB"
+      - "&7"
+      - " &fBuy more at: &bstore.nexusone.fun"
+      - "&7"
+    enchanted: true
+
+  'close':
+    material: BARRIER
+    slot: 49
+    display_name: "&c✖ Close ✖"
+    lore:
+      - "&7"
+      - " &fClick to close the store"
+      - "&7"
+    left_click_commands:
+      - "[sound] UI_BUTTON_CLICK"
+      - "[close]"
+
+  # ----------------------------------------------------------------
+  # FEY RANK - SLOT 20 (RANK AWAL)
+  # ----------------------------------------------------------------
+  'fey_purchased':
+    material: SNOWBALL
+    slot: 20
+    priority: 1
+    display_name: "&b⚡ FEY (7 hari) ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &b✨ &fAnda memiliki rank ini &b✨"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Vault: &aRow 2 &7(&a2 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a3 &7| Trust &a5"
+      - "  &8• &7Homes: &a3"
+      - "  &8• &7Kit &aFey"
+      - "  &8• &7Daily Reward &aFey"
+      - "  &8• &7Realm expand &a+2000"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "&b✔ Rank sudah dibeli ✔"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    view_requirement:
+      requirements:
+        has_group_fey:
+          type: 'has permission'
+          permission: 'group.fey'
+
+  'fey':
+    material: SNOWBALL
+    slot: 20
+    priority: 2
+    display_name: "&b⚡ FEY (7 hari) ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &7Rank &b&l#1 &7- FEY"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Vault: &aRow 2 &7(&a2 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a3 &7| Trust &a5"
+      - "  &8• &7Homes: &a3"
+      - "  &8• &7Kit &aFey"
+      - "  &8• &7Daily Reward &aFey"
+      - "  &8• &7Realm expand &a+2000"
+      - ""
+      - " &7Price:"
+      - "  &e✦ &a20 NB &e✦"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - " &eClick untuk membeli rank ini!"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    left_click_commands:
+      - '[console] nb withdraw %player_name% 20 Purchase Fey Rank via /store'
+      - '[console] lp user %player_name% parent addtemp fey 7d'
+      - '[console] lp user %player_name% permission settemp rank.discount.rune true 3d'
+      - '[message] &a✓ &fSelamat! Anda telah membeli &bFey Rank&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[refresh]'
+      - '[close]'
+    left_click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%nexogems_balance%'
+          output: '20'
+          deny_commands:
+            - "[message] &c✗ &fNexusBits tidak cukup! Beli di &bstore.nexusone.fun"
+            - "[sound] BLOCK_ANVIL_PLACE"
+
+  # ----------------------------------------------------------------
+  # RUNE RANK - SLOT 21 (HARUS PUNYA FEY)
+  # ----------------------------------------------------------------
+  'rune_purchased':
+    material: HONEYCOMB
+    slot: 21
+    priority: 1
+    display_name: "&6⚡ RUNE ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &6✨ &fAnda memiliki rank ini &6✨"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru: &e/enderchest"
+      - "  &8• &7Vault: &aRow 3 &7(&a3 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a4 &7| Trust &a6"
+      - "  &8• &7Homes: &a4"
+      - "  &8• &7Kit &aRune"
+      - "  &8• &7Daily Reward &aRune"
+      - "  &8• &7Realm expand &a+3000"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "&6✔ Rank sudah dibeli ✔"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    view_requirement:
+      requirements:
+        has_group_rune:
+          type: 'has permission'
+          permission: 'group.rune'
+
+  'rune_upgrade_discounted':
+    material: HONEYCOMB
+    slot: 21
+    priority: 2
+    display_name: "&6⚡ RUNE ⚡ &e&lDISKON 3 HARI!"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &7Rank &6&l#2 &7- RUNE"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru: &e/enderchest"
+      - "  &8• &7Vault: &aRow 3 &7(&a3 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a4 &7| Trust &a6"
+      - "  &8• &7Homes: &a4"
+      - "  &8• &7Kit &aRune"
+      - "  &8• &7Daily Reward &aRune"
+      - "  &8• &7Realm expand &a+3000"
+      - ""
+      - " &7Requirements:"
+      - "  &8• &bWajib memiliki Fey Rank"
+      - ""
+      - " &7Price:"
+      - "  &e✦ &m90&r &6&l70 NB &e✦"
+      - "  &e⏰ Diskon berlaku: &f%luckperms_expiry_time_rank.discount.rune%"
+      - "  &e⚡ &fPromo terbatas! &e⚡"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - " &eKlik untuk upgrade dari Fey!"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    view_requirement:
+      requirements:
+        has_discount:
+          type: 'has permission'
+          permission: 'rank.discount.rune'
+    left_click_requirement:
+      requirements:
+        has_fey:
+          type: 'has permission'
+          permission: 'group.fey'
+          deny_commands:
+            - "[message] &c✗ &fAnda harus memiliki &bFey Rank&f terlebih dahulu!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_balance:
+          type: '>='
+          input: '%nexogems_balance%'
+          output: '70'
+          deny_commands:
+            - "[message] &c✗ &fNexusBits tidak cukup! Beli di &bstore.nexusone.fun"
+            - "[sound] BLOCK_ANVIL_PLACE"
+    left_click_commands:
+      - '[console] nb withdraw %player_name% 70 Upgrade Fey to Rune via /store'
+      - '[console] lp user %player_name% parent set rune'
+      - '[console] lp user %player_name% permission settemp rank.discount.relic true 3d'
+      - '[console] lp user %player_name% permission unset rank.discount.rune'
+      - '[message] &a✓ &fSelamat! Anda telah upgrade ke &6Rune Rank&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[refresh]'
+
+  'rune_upgrade':
+    material: HONEYCOMB
+    slot: 21
+    priority: 3
+    display_name: "&6⚡ RUNE ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &7Rank &6&l#2 &7- RUNE"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru: &e/enderchest"
+      - "  &8• &7Vault: &aRow 3 &7(&a3 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a4 &7| Trust &a6"
+      - "  &8• &7Homes: &a4"
+      - "  &8• &7Kit &aRune"
+      - "  &8• &7Daily Reward &aRune"
+      - "  &8• &7Realm expand &a+3000"
+      - ""
+      - " &7Requirements:"
+      - "  &8• &bWajib memiliki Fey Rank"
+      - ""
+      - " &7Price:"
+      - "  &e✦ &a90 NB &e✦"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - " &eKlik untuk upgrade dari Fey!"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    # TIDAK ADA VIEW REQUIREMENT - selalu terlihat
+    left_click_requirement:
+      requirements:
+        has_fey:
+          type: 'has permission'
+          permission: 'group.fey'
+          deny_commands:
+            - "[message] &c✗ &fAnda harus memiliki &bFey Rank&f terlebih dahulu!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_balance:
+          type: '>='
+          input: '%nexogems_balance%'
+          output: '90'
+          deny_commands:
+            - "[message] &c✗ &fNexusBits tidak cukup! Beli di &bstore.nexusone.fun"
+            - "[sound] BLOCK_ANVIL_PLACE"
+    left_click_commands:
+      - '[console] nb withdraw %player_name% 90 Upgrade Fey to Rune via /store'
+      - '[console] lp user %player_name% parent set rune'
+      - '[console] lp user %player_name% permission settemp rank.discount.relic true 3d'
+      - '[message] &a✓ &fSelamat! Anda telah upgrade ke &6Rune Rank&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[refresh]'
+
+  # ----------------------------------------------------------------
+  # RELIC RANK - SLOT 22 (HARUS PUNYA RUNE)
+  # ----------------------------------------------------------------
+  'relic_purchased':
+    material: TURTLE_SCUTE
+    slot: 22
+    priority: 1
+    display_name: "&a⚡ RELIC ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &a✨ &fAnda memiliki rank ini &a✨"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/hat"
+      - "  &8  &e/trash"
+      - "  &8  &e/lay"
+      - "  &8  &e/crawl"
+      - "  &8  &e/bellyflop"
+      - "  &8• &7Vault: &aRow 4 &7(&a4 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a5 &7| Trust &a7"
+      - "  &8• &7Homes: &a5"
+      - "  &8• &7Kit &aRelic"
+      - "  &8• &7Daily Reward &aRelic"
+      - "  &8• &7Realm expand &a+5000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "&a✔ Rank sudah dibeli ✔"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    view_requirement:
+      requirements:
+        has_group_relic:
+          type: 'has permission'
+          permission: 'group.relic'
+
+  'relic_upgrade_discounted':
+    material: TURTLE_SCUTE
+    slot: 22
+    priority: 2
+    display_name: "&a⚡ RELIC ⚡ &e&lDISKON 3 HARI!"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &7Rank &a&l#3 &7- RELIC"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/hat"
+      - "  &8  &e/trash"
+      - "  &8  &e/lay"
+      - "  &8  &e/crawl"
+      - "  &8  &e/bellyflop"
+      - "  &8• &7Vault: &aRow 4 &7(&a4 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a5 &7| Trust &a7"
+      - "  &8• &7Homes: &a5"
+      - "  &8• &7Kit &aRelic"
+      - "  &8• &7Daily Reward &aRelic"
+      - "  &8• &7Realm expand &a+5000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - " &7Requirements:"
+      - "  &8• &6Wajib memiliki Rune Rank"
+      - ""
+      - " &7Price:"
+      - "  &e✦ &m270&r &a&l180 NB &e✦"
+      - "  &e⏰ Diskon berlaku: &f%luckperms_expiry_time_rank.discount.relic%"
+      - "  &e⚡ &fPromo terbatas! &e⚡"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - " &eKlik untuk upgrade dari Rune!"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    view_requirement:
+      requirements:
+        has_discount:
+          type: 'has permission'
+          permission: 'rank.discount.relic'
+    left_click_requirement:
+      requirements:
+        has_rune:
+          type: 'has permission'
+          permission: 'group.rune'
+          deny_commands:
+            - "[message] &c✗ &fAnda harus memiliki &6Rune Rank&f terlebih dahulu!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_balance:
+          type: '>='
+          input: '%nexogems_balance%'
+          output: '180'
+          deny_commands:
+            - "[message] &c✗ &fNexusBits tidak cukup! Beli di &bstore.nexusone.fun"
+            - "[sound] BLOCK_ANVIL_PLACE"
+    left_click_commands:
+      - '[console] nb withdraw %player_name% 180 Upgrade Rune to Relic via /store'
+      - '[console] lp user %player_name% parent set relic'
+      - '[console] lp user %player_name% permission settemp rank.discount.vaults true 3d'
+      - '[console] lp user %player_name% permission unset rank.discount.relic'
+      - '[message] &a✓ &fSelamat! Anda telah upgrade ke &aRelic Rank&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[refresh]'
+
+  'relic_upgrade':
+    material: TURTLE_SCUTE
+    slot: 22
+    priority: 3
+    display_name: "&a⚡ RELIC ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &7Rank &a&l#3 &7- RELIC"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/hat"
+      - "  &8  &e/trash"
+      - "  &8  &e/lay"
+      - "  &8  &e/crawl"
+      - "  &8  &e/bellyflop"
+      - "  &8• &7Vault: &aRow 4 &7(&a4 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a5 &7| Trust &a7"
+      - "  &8• &7Homes: &a5"
+      - "  &8• &7Kit &aRelic"
+      - "  &8• &7Daily Reward &aRelic"
+      - "  &8• &7Realm expand &a+5000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - " &7Requirements:"
+      - "  &8• &6Wajib memiliki Rune Rank"
+      - ""
+      - " &7Price:"
+      - "  &e✦ &a270 NB &e✦"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - " &eKlik untuk upgrade dari Rune!"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    # TIDAK ADA VIEW REQUIREMENT - selalu terlihat
+    left_click_requirement:
+      requirements:
+        has_rune:
+          type: 'has permission'
+          permission: 'group.rune'
+          deny_commands:
+            - "[message] &c✗ &fAnda harus memiliki &6Rune Rank&f terlebih dahulu!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_balance:
+          type: '>='
+          input: '%nexogems_balance%'
+          output: '270'
+          deny_commands:
+            - "[message] &c✗ &fNexusBits tidak cukup! Beli di &bstore.nexusone.fun"
+            - "[sound] BLOCK_ANVIL_PLACE"
+    left_click_commands:
+      - '[console] nb withdraw %player_name% 270 Upgrade Rune to Relic via /store'
+      - '[console] lp user %player_name% parent set relic'
+      - '[console] lp user %player_name% permission settemp rank.discount.vaults true 3d'
+      - '[message] &a✓ &fSelamat! Anda telah upgrade ke &aRelic Rank&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[refresh]'
+
+  # ----------------------------------------------------------------
+  # VAULTS RANK - SLOT 23 (HARUS PUNYA RELIC)
+  # ----------------------------------------------------------------
+  'vaults_purchased':
+    material: ENDER_PEARL
+    slot: 23
+    priority: 1
+    display_name: "&9⚡ VAULTS ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &9✨ &fAnda memiliki rank ini &9✨"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/nick"
+      - "  &8  &e/pweather"
+      - "  &8  &e/ptime"
+      - "  &8• &7Vault: &aRow 4 &7(&a6 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a8 &7| Trust &a10"
+      - "  &8• &7Homes: &a6"
+      - "  &8• &7Kit &aVaults"
+      - "  &8• &7Daily Reward &aVaults"
+      - "  &8• &7Realm expand &a+10000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "&9✔ Rank sudah dibeli ✔"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    view_requirement:
+      requirements:
+        has_group_vaults:
+          type: 'has permission'
+          permission: 'group.vaults'
+
+  'vaults_upgrade_discounted':
+    material: ENDER_PEARL
+    slot: 23
+    priority: 2
+    display_name: "&9⚡ VAULTS ⚡ &e&lDISKON 3 HARI!"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &7Rank &9&l#4 &7- VAULTS"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/nick"
+      - "  &8  &e/pweather"
+      - "  &8  &e/ptime"
+      - "  &8• &7Vault: &aRow 4 &7(&a6 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a8 &7| Trust &a10"
+      - "  &8• &7Homes: &a6"
+      - "  &8• &7Kit &aVaults"
+      - "  &8• &7Daily Reward &aVaults"
+      - "  &8• &7Realm expand &a+10000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - " &7Requirements:"
+      - "  &8• &aWajib memiliki Relic Rank"
+      - ""
+      - " &7Price:"
+      - "  &e✦ &m650&r &9&l380 NB &e✦"
+      - "  &e⏰ Diskon berlaku: &f%luckperms_expiry_time_rank.discount.vaults%"
+      - "  &e⚡ &fPromo terbatas! &e⚡"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - " &eKlik untuk upgrade dari Relic!"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    view_requirement:
+      requirements:
+        has_discount:
+          type: 'has permission'
+          permission: 'rank.discount.vaults'
+    left_click_requirement:
+      requirements:
+        has_relic:
+          type: 'has permission'
+          permission: 'group.relic'
+          deny_commands:
+            - "[message] &c✗ &fAnda harus memiliki &aRelic Rank&f terlebih dahulu!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_balance:
+          type: '>='
+          input: '%nexogems_balance%'
+          output: '380'
+          deny_commands:
+            - "[message] &c✗ &fNexusBits tidak cukup! Beli di &bstore.nexusone.fun"
+            - "[sound] BLOCK_ANVIL_PLACE"
+    left_click_commands:
+      - '[console] nb withdraw %player_name% 380 Upgrade Relic to Vaults via /store'
+      - '[console] lp user %player_name% parent set vaults'
+      - '[console] lp user %player_name% permission settemp rank.discount.monumental true 3d'
+      - '[console] lp user %player_name% permission unset rank.discount.vaults'
+      - '[message] &a✓ &fSelamat! Anda telah upgrade ke &9Vaults Rank&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[refresh]'
+
+  'vaults_upgrade':
+    material: ENDER_PEARL
+    slot: 23
+    priority: 3
+    display_name: "&9⚡ VAULTS ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &7Rank &9&l#4 &7- VAULTS"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/nick"
+      - "  &8  &e/pweather"
+      - "  &8  &e/ptime"
+      - "  &8• &7Vault: &aRow 4 &7(&a6 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a8 &7| Trust &a10"
+      - "  &8• &7Homes: &a6"
+      - "  &8• &7Kit &aVaults"
+      - "  &8• &7Daily Reward &aVaults"
+      - "  &8• &7Realm expand &a+10000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - " &7Requirements:"
+      - "  &8• &aWajib memiliki Relic Rank"
+      - ""
+      - " &7Price:"
+      - "  &e✦ &a650 NB &e✦"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - " &eKlik untuk upgrade dari Relic!"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    # TIDAK ADA VIEW REQUIREMENT - selalu terlihat
+    left_click_requirement:
+      requirements:
+        has_relic:
+          type: 'has permission'
+          permission: 'group.relic'
+          deny_commands:
+            - "[message] &c✗ &fAnda harus memiliki &aRelic Rank&f terlebih dahulu!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_balance:
+          type: '>='
+          input: '%nexogems_balance%'
+          output: '650'
+          deny_commands:
+            - "[message] &c✗ &fNexusBits tidak cukup! Beli di &bstore.nexusone.fun"
+            - "[sound] BLOCK_ANVIL_PLACE"
+    left_click_commands:
+      - '[console] nb withdraw %player_name% 650 Upgrade Relic to Vaults via /store'
+      - '[console] lp user %player_name% parent set vaults'
+      - '[console] lp user %player_name% permission settemp rank.discount.monumental true 3d'
+      - '[message] &a✓ &fSelamat! Anda telah upgrade ke &9Vaults Rank&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[refresh]'
+
+  # ----------------------------------------------------------------
+  # MONUMENTAL RANK - SLOT 24 (HARUS PUNYA VAULTS)
+  # ----------------------------------------------------------------
+  'monumental_purchased':
+    material: END_CRYSTAL
+    slot: 24
+    priority: 1
+    display_name: "&5⚡ MONUMENTAL ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &5✨ &fAnda memiliki rank ini &5✨"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/nick color"
+      - "  &8  &e/fly (spawn)"
+      - "  &8  &e/recipe"
+      - "  &8  &e/repair all"
+      - "  &8  &e/condense"
+      - "  &8  &e/anvil"
+      - "  &8• &7Vault: &aRow 5 &7(&a10 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a10 &7| Trust &a12"
+      - "  &8• &7Homes: &a10"
+      - "  &8• &7Kit &aMonumental"
+      - "  &8• &7Daily Reward &aMonumental"
+      - "  &8• &7Realm expand &a+15000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "&5✔ Rank sudah dibeli ✔"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    view_requirement:
+      requirements:
+        has_group_monumental:
+          type: 'has permission'
+          permission: 'group.monumental'
+
+  'monumental_upgrade_discounted':
+    material: END_CRYSTAL
+    slot: 24
+    priority: 2
+    display_name: "&5⚡ MONUMENTAL ⚡ &e&lDISKON 3 HARI!"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &7Rank &5&l#5 &7- MONUMENTAL"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/nick color"
+      - "  &8  &e/fly (spawn)"
+      - "  &8  &e/recipe"
+      - "  &8  &e/repair all"
+      - "  &8  &e/condense"
+      - "  &8  &e/anvil"
+      - "  &8• &7Vault: &aRow 5 &7(&a10 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a10 &7| Trust &a12"
+      - "  &8• &7Homes: &a10"
+      - "  &8• &7Kit &aMonumental"
+      - "  &8• &7Daily Reward &aMonumental"
+      - "  &8• &7Realm expand &a+15000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - " &7Requirements:"
+      - "  &8• &9Wajib memiliki Vaults Rank"
+      - ""
+      - " &7Price:"
+      - "  &e✦ &m1,320&r &5&l670 NB &e✦"
+      - "  &e⏰ Diskon berlaku: &f%luckperms_expiry_time_rank.discount.monumental%"
+      - "  &e⚡ &fPromo terbatas! &e⚡"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - " &eKlik untuk upgrade dari Vaults!"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    view_requirement:
+      requirements:
+        has_discount:
+          type: 'has permission'
+          permission: 'rank.discount.monumental'
+    left_click_requirement:
+      requirements:
+        has_vaults:
+          type: 'has permission'
+          permission: 'group.vaults'
+          deny_commands:
+            - "[message] &c✗ &fAnda harus memiliki &9Vaults Rank&f terlebih dahulu!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_balance:
+          type: '>='
+          input: '%nexogems_balance%'
+          output: '670'
+          deny_commands:
+            - "[message] &c✗ &fNexusBits tidak cukup! Beli di &bstore.nexusone.fun"
+            - "[sound] BLOCK_ANVIL_PLACE"
+    left_click_commands:
+      - '[console] nb withdraw %player_name% 670 Upgrade Vaults to Monumental via /store'
+      - '[console] lp user %player_name% parent set monumental'
+      - '[console] lp user %player_name% permission settemp rank.discount.ascendant true 3d'
+      - '[console] lp user %player_name% permission unset rank.discount.monumental'
+      - '[message] &a✓ &fSelamat! Anda telah upgrade ke &5Monumental Rank&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[refresh]'
+
+  'monumental_upgrade':
+    material: END_CRYSTAL
+    slot: 24
+    priority: 3
+    display_name: "&5⚡ MONUMENTAL ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &7Rank &5&l#5 &7- MONUMENTAL"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/nick color"
+      - "  &8  &e/fly (spawn)"
+      - "  &8  &e/recipe"
+      - "  &8  &e/repair all"
+      - "  &8  &e/condense"
+      - "  &8  &e/anvil"
+      - "  &8• &7Vault: &aRow 5 &7(&a10 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a10 &7| Trust &a12"
+      - "  &8• &7Homes: &a10"
+      - "  &8• &7Kit &aMonumental"
+      - "  &8• &7Daily Reward &aMonumental"
+      - "  &8• &7Realm expand &a+15000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - " &7Requirements:"
+      - "  &8• &9Wajib memiliki Vaults Rank"
+      - ""
+      - " &7Price:"
+      - "  &e✦ &a1,320 NB &e✦"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - " &eKlik untuk upgrade dari Vaults!"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    # TIDAK ADA VIEW REQUIREMENT - selalu terlihat
+    left_click_requirement:
+      requirements:
+        has_vaults:
+          type: 'has permission'
+          permission: 'group.vaults'
+          deny_commands:
+            - "[message] &c✗ &fAnda harus memiliki &9Vaults Rank&f terlebih dahulu!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_balance:
+          type: '>='
+          input: '%nexogems_balance%'
+          output: '1320'
+          deny_commands:
+            - "[message] &c✗ &fNexusBits tidak cukup! Beli di &bstore.nexusone.fun"
+            - "[sound] BLOCK_ANVIL_PLACE"
+    left_click_commands:
+      - '[console] nb withdraw %player_name% 1320 Upgrade Vaults to Monumental via /store'
+      - '[console] lp user %player_name% parent set monumental'
+      - '[console] lp user %player_name% permission settemp rank.discount.ascendant true 3d'
+      - '[message] &a✓ &fSelamat! Anda telah upgrade ke &5Monumental Rank&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[refresh]'
+
+  # ----------------------------------------------------------------
+  # ASCENDANT RANK - SLOT 29 (HARUS PUNYA MONUMENTAL)
+  # ----------------------------------------------------------------
+  'ascendant_purchased':
+    material: NETHER_STAR
+    slot: 29
+    priority: 1
+    display_name: "&2⚡ ASCENDANT ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &2✨ &fAnda memiliki rank ini &2✨"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/nick format"
+      - "  &8  &e/fly (realms)"
+      - "  &8  &e/heal"
+      - "  &8  &e/feed"
+      - "  &8• &7Vault: &aRow 6 &7(&a12 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a12 &7| Trust &a&lUNLIMITED"
+      - "  &8• &7Homes: &a&lUNLIMITED"
+      - "  &8• &7Kit &aAscendant"
+      - "  &8• &7Daily Reward &aAscendant"
+      - "  &8• &7Realm expand &a+15000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "&2✔ Rank sudah dibeli ✔"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    view_requirement:
+      requirements:
+        has_group_ascendant:
+          type: 'has permission'
+          permission: 'group.ascendant'
+
+  'ascendant_upgrade_discounted':
+    material: NETHER_STAR
+    slot: 29
+    priority: 2
+    display_name: "&2⚡ ASCENDANT ⚡ &e&lDISKON 3 HARI!"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &7Rank &2&l#6 &7- ASCENDANT"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/nick format"
+      - "  &8  &e/fly (realms)"
+      - "  &8  &e/heal"
+      - "  &8  &e/feed"
+      - "  &8• &7Vault: &aRow 6 &7(&a12 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a12 &7| Trust &a&lUNLIMITED"
+      - "  &8• &7Homes: &a&lUNLIMITED"
+      - "  &8• &7Kit &aAscendant"
+      - "  &8• &7Daily Reward &aAscendant"
+      - "  &8• &7Realm expand &a+15000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - " &7Requirements:"
+      - "  &8• &5Wajib memiliki Monumental Rank"
+      - ""
+      - " &7Price:"
+      - "  &e✦ &m3,170&r &2&l1,850 NB &e✦"
+      - "  &e⏰ Diskon berlaku: &f%luckperms_expiry_time_rank.discount.ascendant%"
+      - "  &e⚡ &fPromo terbatas! &e⚡"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - " &eKlik untuk upgrade dari Monumental!"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    view_requirement:
+      requirements:
+        has_discount:
+          type: 'has permission'
+          permission: 'rank.discount.ascendant'
+    left_click_requirement:
+      requirements:
+        has_monumental:
+          type: 'has permission'
+          permission: 'group.monumental'
+          deny_commands:
+            - "[message] &c✗ &fAnda harus memiliki &5Monumental Rank&f terlebih dahulu!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_balance:
+          type: '>='
+          input: '%nexogems_balance%'
+          output: '1850'
+          deny_commands:
+            - "[message] &c✗ &fNexusBits tidak cukup! Beli di &bstore.nexusone.fun"
+            - "[sound] BLOCK_ANVIL_PLACE"
+    left_click_commands:
+      - '[console] nb withdraw %player_name% 1850 Upgrade Monumental to Ascendant via /store'
+      - '[console] lp user %player_name% parent set ascendant'
+      - '[console] lp user %player_name% permission unset rank.discount.ascendant'
+      - '[message] &a✓ &fSelamat! Anda telah upgrade ke &2Ascendant Rank&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[refresh]'
+
+  'ascendant_upgrade':
+    material: NETHER_STAR
+    slot: 29
+    priority: 3
+    display_name: "&2⚡ ASCENDANT ⚡"
+    lore:
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - "  &7Rank &2&l#6 &7- ASCENDANT"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - ""
+      - " &7Perks:"
+      - "  &8• &7Semua command dari rank sebelumnya"
+      - "  &8• &7Command baru:"
+      - "  &8  &e/nick format"
+      - "  &8  &e/fly (realms)"
+      - "  &8  &e/heal"
+      - "  &8  &e/feed"
+      - "  &8• &7Vault: &aRow 6 &7(&a12 Vault&7)"
+      - "  &8• &7Break spawner with &aSilk Touch"
+      - "  &8• &7Max Realm: Invite &a12 &7| Trust &a&lUNLIMITED"
+      - "  &8• &7Homes: &a&lUNLIMITED"
+      - "  &8• &7Kit &aAscendant"
+      - "  &8• &7Daily Reward &aAscendant"
+      - "  &8• &7Realm expand &a+15000"
+      - "  &8• &7ChatGames &aPremium Reward"
+      - ""
+      - " &7Requirements:"
+      - "  &8• &5Wajib memiliki Monumental Rank"
+      - ""
+      - " &7Price:"
+      - "  &e✦ &a3,170 NB &e✦"
+      - ""
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+      - " &eKlik untuk upgrade dari Monumental!"
+      - "&8❖━━━━━━━━━━━━━━━━━━❖"
+    # TIDAK ADA VIEW REQUIREMENT - selalu terlihat
+    left_click_requirement:
+      requirements:
+        has_monumental:
+          type: 'has permission'
+          permission: 'group.monumental'
+          deny_commands:
+            - "[message] &c✗ &fAnda harus memiliki &5Monumental Rank&f terlebih dahulu!"
+            - "[sound] BLOCK_ANVIL_PLACE"
+        check_balance:
+          type: '>='
+          input: '%nexogems_balance%'
+          output: '3170'
+          deny_commands:
+            - "[message] &c✗ &fNexusBits tidak cukup! Beli di &bstore.nexusone.fun"
+            - "[sound] BLOCK_ANVIL_PLACE"
+    left_click_commands:
+      - '[console] nb withdraw %player_name% 3170 Upgrade Monumental to Ascendant via /store'
+      - '[console] lp user %player_name% parent set ascendant'
+      - '[message] &a✓ &fSelamat! Anda telah upgrade ke &2Ascendant Rank&f!'
+      - '[sound] ENTITY_PLAYER_LEVELUP'
+      - '[refresh]'
+
+sweet: true

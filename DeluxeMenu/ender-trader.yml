@@ -1,0 +1,55 @@
+menu_title: "&8ᴇɴᴅᴇʀ-ᴛʀᴀᴅᴇʀ"
+size: 45
+update_interval: 1
+
+items:
+  "filler":
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0-8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36-44
+    display_name: "&7"
+  "close":
+    material: BARRIER
+    slot: 40
+    display_name: "&cᴄʟᴏsᴇ"
+    left_click_commands:
+      - "[sound] UI_BUTTON_CLICK"
+      - "[close]"
+
+  "ender-tracker":
+    material: ENDER_EYE
+    slot: 22
+    priority: 2
+    display_name: "&#A94ED9ᴅʀᴀɢᴏɴ''s ᴛʀᴀᴄᴋᴇʀ"
+    lore:
+      - "§8ᴛʀᴀᴄᴋɪɴɢ"
+      - ""
+      - "§7 Item ini digunakan untuk memasuki portal §5The"
+      - "§5 End§7. Item ini diperlukan untuk berpindah dimensi"
+      - "§7 dari dimensi §2Overworld§7!"
+      - ""
+      - " &fHarga: &a100rb &b♢"
+      - ""
+      - "&e ᴋʟɪᴋ ᴜɴᴛᴜᴋ ᴍᴇᴍʙᴇʟɪ ɪᴛᴇᴍ ɪɴɪ!"
+      - ""
+    left_click_commands:
+      - "[console] eco take %player_name% 100000"
+      - "[console] ei give %player_name% DRAGON_TRACKER 1"
+      - "[sound] UI_BUTTON_CLICK"
+      - "[refresh]"
+    left_click_requirement:
+      requirements:
+        check_balance:
+          type: ">="
+          input: "%playerpoints_points%" # %playerpoints_points%
+          output: "100000"
+          deny_commands:
+            - "[message] &cSaldo kamu tidak cukup!"
+            - "[sound] BLOCK_ANVIL_PLACE"
